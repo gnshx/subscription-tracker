@@ -4,12 +4,13 @@ import bcrypt from "bcryptjs";
 import jwt from 'jsonwebtoken';
 import { JWT_EXPIRES_IN, JWT_SECRET } from "../config/env.js";
 export const signup = async (req, res, next) => {
-    console.log("signup route hit");
+    const session = await mongoose.startSession();
+    session.startTransaction();
 
     try {
         const { name, email, password } = req.body;
 
-        const existinguser = await User.findOne({ email });
+        const existinguser = await User.findOne({ email }).session(session);
 
         if (existinguser) {
             const error = new Error("user already exists");
@@ -20,11 +21,13 @@ export const signup = async (req, res, next) => {
         const salt = await bcrypt.genSalt(10);
         const hashedpassword = await bcrypt.hash(password, salt);
 
-        const newuser = await User.create({
+        const newusers = await User.create([{
             name,
             email,
             password: hashedpassword
-        });
+        }], { session });
+
+        const newuser = newusers[0];
 
         const token = jwt.sign(
             { userId: newuser._id },
@@ -32,7 +35,10 @@ export const signup = async (req, res, next) => {
             { expiresIn: JWT_EXPIRES_IN }
         );
 
-        return res.status(201).json({
+        await session.commitTransaction();
+        session.endSession();
+
+        res.status(201).json({
             success: true,
             message: "User created successfully",
             data: {
@@ -42,13 +48,52 @@ export const signup = async (req, res, next) => {
         });
 
     } catch (error) {
-        console.log(error);
+        await session.abortTransaction();
+        session.endSession();
         next(error);
     }
 };
 export const signin = async (req, res, next) => {
+    try {
+        const { email, password } = req.body;
 
-}
+        const user = await User.findOne({ email });
+
+        if (!user) {
+            const error = new Error('User not found. Please sign up.');
+            error.statusCode = 404;
+            throw error;
+        }
+
+        const isPasswordValid = await bcrypt.compare(password, user.password);
+
+        if (!isPasswordValid) {
+            const error = new Error('Invalid password.');
+            error.statusCode = 401;
+            throw error;
+        }
+
+        const token = jwt.sign(
+            { userId: user._id },
+            JWT_SECRET,
+            { expiresIn: JWT_EXPIRES_IN }
+        );
+
+        res.status(200).json({
+            success: true,
+            message: 'User signed in successfully.',
+            token,
+            user: {
+                id: user._id,
+                name: user.name,
+                email: user.email,
+            },
+        });
+
+    } catch (error) {
+        next(error);
+    }
+};
 
 export const signout = async (req, res, next) => {
 

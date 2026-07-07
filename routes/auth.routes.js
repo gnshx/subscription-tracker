@@ -1,9 +1,9 @@
-import {Router} from 'express' ;
+import { Router } from 'express';
 import { signin, signup, signout } from "../controllers/auth.controller.js";
 const authRouter = Router();
 
-authRouter.post('/login',signin);
-authRouter.post('/signup',signup);
-authRouter.post('/signout',signout);
+authRouter.post('/login', signin);
+authRouter.post('/signup', signup);
+authRouter.post('/signout', signout);
 
 export default authRouter; 
