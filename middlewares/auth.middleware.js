@@ -32,10 +32,7 @@ const authorize = async (req, res, next) => {
         next();
 
     } catch (error) {
-        res.status(error.statusCode || 401).json({
-            message: error.message,
-            success: false
-        });
+        next(error);
     }
 };
 

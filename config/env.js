@@ -10,3 +10,8 @@ export const JWT_EXPIRES_IN = process.env.JWT_EXPIRES_IN;
 export const TOKEN = process.env.TOKEN;
 export const ARCJET_ENV = process.env.ARCJET_ENV;
 export const ARCJET_KEY = process.env.ARCJET_KEY;
+
+export const QSTASH_URL = process.env.QSTASH_URL;
+export const QSTASH_TOKEN = process.env.QSTASH_TOKEN;
+export const SERVER_URL = process.env.SERVER_URL;
+export const EMAIL_PASS = process.env.EMAIL_PASS;   
