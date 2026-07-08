@@ -1,6 +1,6 @@
 import express from "express";
 import { PORT } from "./config/env.js";
-
+import arcjetmiddleware from "./middlewares/arcjet.middleware.js";
 import usersRouter from "./routes/users.routes.js";
 import authRouter from "./routes/auth.routes.js";
 import subscriptionRouter from "./routes/subscription.routes.js";
@@ -12,7 +12,7 @@ const app = express();
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
-
+app.use(arcjetmiddleware);
 app.use("/api/v1/auth", authRouter);
 app.use("/api/v1/users", usersRouter);
 app.use("/api/v1/subscriptions", subscriptionRouter);

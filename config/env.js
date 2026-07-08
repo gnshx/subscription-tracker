@@ -1,16 +1,12 @@
-import { config } from 'dotenv';
+import { config } from "dotenv";
 
-config({ path: `.env.${process.env.NODE_ENV || 'development'}.local` });
-const PORT = process.env.PORT || 3000;
-const NODE_ENV = process.env.NODE_ENV;
-const MONGO_DB_URI = process.env.MONGO_DB_URI;
-const JWT_SECRET = process.env.JWT_SECRET;
-const JWT_EXPIRES_IN = process.env.JWT_EXPIRES_IN;
-const TOKEN = process.env.TOKEN;
-export {
-     PORT,
-     NODE_ENV,
-     MONGO_DB_URI,
-     JWT_SECRET,
-     JWT_EXPIRES_IN, TOKEN
-};
+config({ path: `.env.${process.env.NODE_ENV || "development"}.local` });
+
+export const PORT = process.env.PORT || 3000;
+export const NODE_ENV = process.env.NODE_ENV;
+export const MONGO_DB_URI = process.env.MONGO_DB_URI;
+export const JWT_SECRET = process.env.JWT_SECRET;
+export const JWT_EXPIRES_IN = process.env.JWT_EXPIRES_IN;
+export const TOKEN = process.env.TOKEN;
+export const ARCJET_ENV = process.env.ARCJET_ENV;
+export const ARCJET_KEY = process.env.ARCJET_KEY;
