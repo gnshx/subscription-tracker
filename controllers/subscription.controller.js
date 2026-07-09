@@ -45,3 +45,77 @@ export const getuserSubsscription = async (req, res, next) => {
         next(error);
     }
 }
+
+export const getallSubsscriptions = async (req, res, next) => {
+    try {
+
+        const subscriptions = await Subscription.find();
+        return res.status(200).json({ success: true, data: subscriptions });
+    } catch (error) {
+        next(error);
+    }
+}
+
+export const updateSubscription = async (req, res, next) => {
+    try {
+        const subscription = await Subscription.findById(req.params.id);
+        if (!subscription) {
+            throw new Error("Subscription not found");
+        }
+        if (subscription.user != req.user._id) {
+            throw new Error("You are not authorized to access this resource");
+        }
+        const updatedSubscription = await Subscription.findByIdAndUpdate(req.params.id, req.body, { new: true });
+        return res.status(200).json({ success: true, data: updatedSubscription });
+    } catch (error) {
+        next(error);
+    }
+}
+
+export const deleteSubscription = async (req, res, next) => {
+    try {
+        const subscription = await Subscription.findById(req.params.id);
+        if (!subscription) {
+            throw new Error("Subscription not found");
+        }
+        if (subscription.user != req.user._id) {
+            throw new Error("You are not authorized to access this resource");
+        }
+        await Subscription.findByIdAndDelete(req.params.id);
+        return res.status(200).json({ success: true, data: {} });
+    } catch (error) {
+        next(error);
+    }
+}
+
+export const cancelSubscription = async (req, res, next) => {
+    try {
+        const subscription = await Subscription.findById(req.params.id);
+        if (!subscription) {
+            throw new Error("Subscription not found");
+        }
+        if (subscription.user != req.user._id) {
+            throw new Error("You are not authorized to access this resource");
+        }
+        await Subscription.findByIdAndUpdate(req.params.id, { status: "cancelled" }, { new: true });
+        return res.status(200).json({ success: true, data: {} });
+    } catch (error) {
+        next(error);
+    }
+}
+
+export const upcomingRenew = async (req, res, next) => {
+    try {
+        const subscription = await Subscription.findById(req.params.id);
+        if (!subscription) {
+            throw new Error("Subscription not found");
+        }
+        if (subscription.user != req.user._id) {
+            throw new Error("You are not authorized to access this resource");
+        }
+        await Subscription.findByIdAndUpdate(req.params.id, { status: "upcoming" }, { new: true });
+        return res.status(200).json({ success: true, data: {} });
+    } catch (error) {
+        next(error);
+    }
+}   
