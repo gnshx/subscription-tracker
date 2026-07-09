@@ -4,6 +4,9 @@ A production-ready **subscription management REST API** built with **Node.js, Ex
 
 This project demonstrates modern backend engineering practices including **REST API architecture, JWT authentication, database modeling, background job processing, workflow automation, API security, and transactional email delivery**.
 
+### 🌍 Live Deployment
+**API Base URL:** [https://subscription-tracker-50n7.onrender.com/](https://subscription-tracker-50n7.onrender.com/) *(Hosted on Render)*
+
 ---
 
 # 🚀 Project Overview
